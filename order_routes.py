@@ -1,7 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from typing import List
 from bson import ObjectId, errors
-
 from database import carros_collection
 from model import Carro, CarroResponse, CarroUpdate
 

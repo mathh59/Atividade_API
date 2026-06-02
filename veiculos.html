@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veículos - HyunData</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background-color:#f4f4f4;
+        }
+
+        header{
+            background:#002b5c;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        nav{
+            background:#001d3d;
+            padding:15px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+            font-weight:bold;
+        }
+
+        nav a:hover{
+            color:#4da6ff;
+        }
+
+        .container{
+            width:90%;
+            margin:40px auto;
+        }
+
+        .titulo{
+            text-align:center;
+            color:#002b5c;
+            margin-bottom:30px;
+        }
+
+        .carros{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            width:320px;
+            border-radius:10px;
+            overflow:hidden;
+            box-shadow:0 4px 10px rgba(0,0,0,0.2);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+        }
+
+        .card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+        }
+
+        .info{
+            padding:15px;
+        }
+
+        .info h3{
+            color:#002b5c;
+            margin-bottom:10px;
+        }
+
+        .preco{
+            color:green;
+            font-size:24px;
+            font-weight:bold;
+            margin:10px 0;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            border:none;
+            background:#002b5c;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            border-radius:5px;
+        }
+
+        button:hover{
+            background:#004080;
+        }
+
+        footer{
+            background:#001d3d;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>HyunData</h1>
+    <p>Catálogo de Veículos</p>
+</header>
+
+<nav>
+    <a href="index.html">Início</a>
+    <a href="veiculos.html">Veículos</a>
+
+</nav>
+
+<div class="container">
+    <h2 class="titulo">Veículos Disponíveis</h2>
+
+    <div class="carros" id="carros-container">
+        <p style="text-align: center; grid-column: 1/-1;">Carregando veículos...</p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 HyunData - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+    const API_URL = 'http://localhost:8000/orders/carros';
+    const imagens = [
+        'https://images.unsplash.com/photo-1553440569-bcc63803a83d',
+        'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7',
+        'https://images.unsplash.com/photo-1502877338535-766e1452684a'
+    ];
+
+    async function carregarCarros() {
+        try {
+            const response = await fetch(API_URL);
+            if (!response.ok) throw new Error('Erro ao carregar carros');
+            
+            const carros = await response.json();
+            const container = document.getElementById('carros-container');
+            container.innerHTML = '';
+
+            if (carros.length === 0) {
+                container.innerHTML = '<p style="text-align: center; grid-column: 1/-1;">Nenhum veículo disponível no momento.</p>';
+                return;
+            }
+
+            carros.forEach((carro, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                const imagem = imagens[index % imagens.length];
+                const preco = new Intl.NumberFormat('pt-BR', { 
+                    style: 'currency', 
+                    currency: 'BRL' 
+                }).format(carro.preco);
+
+                card.innerHTML = `
+                    <img src="${imagem}" alt="${carro.modelo}">
+                    <div class="info">
+                        <h3>${carro.marca} ${carro.modelo}</h3>
+                        <p>Ano: ${carro.ano} • Cor: ${carro.cor}</p>
+                        <div class="preco">${preco}</div>
+                        <button onclick="verDetalhes('${carro.id}')">Ver Detalhes</button>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        } catch (error) {
+            console.error('Erro:', error);
+            document.getElementById('carros-container').innerHTML = 
+                '<p style="text-align: center; color: red; grid-column: 1/-1;">Erro ao carregar veículos. Verifique se a API está rodando em http://localhost:8000</p>';
+        }
+    }
+
+    function verDetalhes(carroId) {
+        alert(`Detalhes do carro: ${carroId}\n(Funcionalidade em desenvolvimento)`);
+    }
+
+    // Carregar carros quando a página carrega
+    document.addEventListener('DOMContentLoaded', carregarCarros);
+</script>
+
+</body>
+</html>

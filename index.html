@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyunData - Concessionária Inteligente</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #002b5c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #001d3d;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .banner {
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #002b5c;
+        }
+
+        .carros {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-content h3 {
+            color: #002b5c;
+        }
+
+        .preco {
+            color: green;
+            font-size: 22px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #002b5c;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #004080;
+        }
+
+        footer {
+            margin-top: 40px;
+            background: #001d3d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>HyunData</h1>
+        <p>Tecnologia e Mobilidade em um só lugar</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="veiculos.html">Veículos</a>
+
+    </nav>
+
+    <div class="banner">
+        Encontre o carro dos seus sonhos
+    </div>
+
+    <div class="container">
+        <h2 class="titulo">Veículos em Destaque</h2>
+
+        <div class="carros">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d" alt="Carro">
+                <div class="card-content">
+                    <h3>HyunData Sport X</h3>
+                    <p>Motor 2.0 Turbo • Automático • 2026</p>
+                    <div class="preco">R$ 1.145.900</div>
+                    <button>Ver Detalhes</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7" alt="Carro">
+                <div class="card-content">
+                    <h3>HyunData SUV Pro</h3>
+                    <p>Motor 1.6 Turbo • Completo • 2026</p>
+                    <div class="preco">R$ 369.900</div>
+                    <button>Ver Detalhes</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a" alt="Carro">
+                <div class="card-content">
+                    <h3>HyunData Electric</h3>
+                    <p>100% Elétrico • Autonomia 500km</p>
+                    <div class="preco">R$ 219.900</div>
+                    <button>Ver Detalhes</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 HyunData - Nenhum direito reservado.</p>
+        <p>Merece total, ne professor?</p>
+    </footer>
+
+</body>
+</html>
