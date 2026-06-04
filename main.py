@@ -1,9 +1,14 @@
-from fastapi import FastAPI, HTTPException
-from typing import List
+import os
 
-from database import carros_collection
-from model import Carro, CarroResponse, CarroUpdate
-from bson import ObjectId, errors
+from fastapi import FastAPI
+from passlib.context import CryptContext
+from dotenv import load_dotenv
+
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+bcrypt_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 app = FastAPI(title="API Venda de Carros")
 
