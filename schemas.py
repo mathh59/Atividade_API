@@ -1,6 +1,7 @@
 from pydantic import BaseModel
 from typing import Optional
 
+
 class UsuarioSchema(BaseModel):
     nome: str
     email: str
@@ -11,12 +12,14 @@ class UsuarioSchema(BaseModel):
     class Config:
         from_attributes = True
 
+
 class PedidoSchema(BaseModel):
     usuario_id: int
     carro_id: int
 
     class Config:
         from_attributes = True        
+
 
 class LoginSchema(BaseModel):
     email: str
@@ -26,4 +29,9 @@ class LoginSchema(BaseModel):
         from_attributes = True
 
 
+class CarroPedidoSchema(BaseModel):
+    carro_id: int
+
+    class Config:
+        from_attributes = True
 

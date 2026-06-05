@@ -28,15 +28,15 @@ class Carro(Base):
     modelo = Column("modelo", String(50))
     ano = Column("ano", Integer)
     cor = Column("cor", String(20))
-    preco_unitario = Column("preco", Float)
+    preco = Column("preco", Float)
     vendido = Column("vendido", Boolean, default=False)
 
-    def __init__(self, marca, modelo, ano, cor, preco_unitario):
+    def __init__(self, marca, modelo, ano, cor, preco):
         self.marca = marca
         self.modelo = modelo
         self.ano = ano
         self.cor = cor
-        self.preco_unitario = preco_unitario
+        self.preco = preco
 
 class Pedido(Base):
     __tablename__ = "pedidos"
@@ -52,3 +52,28 @@ class Pedido(Base):
         self.status = status
         self.carro_id = carro_id
         self.preco_total = preco_total
+
+    def calcular_preco(self, preco):
+        self.preco_total += preco
+
+
+class CarroPedido(Base):
+    __tablename__ = "carros_pedido"
+
+    id = Column("id", Integer, primary_key=True, autoincrement=True)
+    pedido_id = Column("pedido_id", Integer, ForeignKey("pedidos.id"))
+    carro_id = Column("carro_id", Integer, ForeignKey("carros.id"))
+    marca = Column("marca", String(50))
+    modelo = Column("modelo", String(50))
+    ano = Column("ano", Integer)
+    cor = Column("cor", String(20))
+    preco = Column("preco", Float)
+
+    def __init__(self, pedido_id, carro_id, marca, modelo, ano, cor, preco):
+        self.pedido_id = pedido_id
+        self.carro_id = carro_id
+        self.marca = marca
+        self.modelo = modelo
+        self.ano = ano
+        self.cor = cor
+        self.preco = preco
