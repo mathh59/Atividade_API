@@ -56,14 +56,30 @@
 
         .titulo {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             color: #002b5c;
+            border-bottom: 3px solid #002b5c;
+            display: inline-block;
+        }
+
+        .VerCatalogo {
+            display: block;
+            margin: 20px auto 40px auto;
+            width: 300px;
+            padding: 10px;
+            background: #002b5c;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 18px;
         }
 
         .carros {
             display: flex;
-            justify-content: space-around;
+            justify-content: center;
             flex-wrap: wrap;
+            gap: 20px;
         }
 
         .card {
@@ -71,7 +87,6 @@
             width: 300px;
             border-radius: 10px;
             overflow: hidden;
-            margin: 15px;
             box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
         }
 
@@ -122,63 +137,85 @@
 
 <body>
 
-    <header>
-        <h1>HyunData</h1>
-        <p>Tecnologia e Mobilidade em um só lugar</p>
-    </header>
+<header>
+    <h1>HyunData</h1>
+    <p>Tecnologia e Mobilidade em um só lugar</p>
+</header>
 
-    <nav>
-        <a href="TelaInicial.html">Início</a>
-        <a href="TelaCatalogo.html">Veículos</a>
+<nav>
+    <a href="/">Início</a>
+    <a href="/catalogo">Veículos</a>
+    <a href="/login">Login</a>
+    <a href="/cadastro">Cadastro</a>
+</nav>
 
-    </nav>
+<div class="banner">
+    Encontre o carro dos seus sonhos
+</div>
 
-    <div class="banner">
-        Encontre o carro dos seus sonhos
+<div class="container">
+
+    <div style="text-align: center;">
+        <h2 class="titulo">Veículo em Destaque</h2>
     </div>
 
-    <div class="container">
-        <h2 class="titulo">Veículos em Destaque</h2>
+    <a href="/catalogo">
+        <button class="VerCatalogo">Ver Catálogo</button>
+    </a>
 
-        <div class="carros">
+    <div class="carros" id="carros"></div>
 
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d" alt="Carro">
-                <div class="card-content">
-                    <h3>HyunData Sport X</h3>
-                    <p>Motor 2.0 Turbo • Automático • 2026</p>
-                    <div class="preco">R$ 1.145.900</div>
-                    <button>Ver Detalhes</button>
+</div>
+
+<footer>
+    <p>© 2026 HyunData - Nenhum direito reservado.</p>
+</footer>
+
+<script>
+async function carregarCarros() {
+    try {
+        const res = await fetch("http://localhost:8000/carros/listar");
+
+        console.log("Status API:", res.status);
+
+        if (!res.ok) {
+            throw new Error("Erro ao buscar carros");
+        }
+
+        const carros = await res.json();
+
+        const container = document.getElementById("carros");
+        container.innerHTML = "";
+
+        if (!carros || carros.length === 0) {
+            container.innerHTML = "<p>Nenhum carro disponível no momento.</p>";
+            return;
+        }
+
+        carros.slice(0, 3).forEach(carro => {
+            container.innerHTML += `
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d">
+                    <div class="card-content">
+                        <h3>${carro.marca} ${carro.modelo}</h3>
+                        <p>${carro.ano} • ${carro.cor}</p>
+                        <div class="preco">R$ ${carro.preco}</div>
+                        <button>Ver Detalhes</button>
+                    </div>
                 </div>
-            </div>
+            `;
+        });
 
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7" alt="Carro">
-                <div class="card-content">
-                    <h3>HyunData SUV Pro</h3>
-                    <p>Motor 1.6 Turbo • Completo • 2026</p>
-                    <div class="preco">R$ 369.900</div>
-                    <button>Ver Detalhes</button>
-                </div>
-            </div>
+    } catch (error) {
+        console.error("Erro:", error);
 
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a" alt="Carro">
-                <div class="card-content">
-                    <h3>HyunData Electric</h3>
-                    <p>100% Elétrico • Autonomia 500km</p>
-                    <div class="preco">R$ 219.900</div>
-                    <button>Ver Detalhes</button>
-                </div>
-            </div>
+        document.getElementById("carros").innerHTML =
+            "<p style='color:red'>Erro ao carregar carros. Verifique a API.</p>";
+    }
+}
 
-        </div>
-    </div>
-
-    <footer>
-        <p>© 2026 HyunData - Nenhum direito reservado.</p>
-        <p>Merece total, ne professor?</p>
-    </footer>
+document.addEventListener("DOMContentLoaded", carregarCarros);
+</script>
 
 </body>
 </html>

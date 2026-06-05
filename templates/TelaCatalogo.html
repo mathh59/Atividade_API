@@ -126,10 +126,12 @@
 </header>
 
 <nav>
-    <a href="index.html">Início</a>
-    <a href="veiculos.html">Veículos</a>
-
+    <a href="/">Início</a>
+    <a href="/catalogo">Veículos</a>
+    <a href="/login">Login</a>
+    <a href="/cadastro">Cadastro</a>
 </nav>
+
 
 <div class="container">
     <h2 class="titulo">Veículos Disponíveis</h2>
@@ -144,7 +146,7 @@
 </footer>
 
 <script>
-    const API_URL = 'http://localhost:8000/orders/carros';
+    const API_URL = '/carros/listar';
     const imagens = [
         'https://images.unsplash.com/photo-1553440569-bcc63803a83d',
         'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7',
@@ -170,11 +172,12 @@
                 card.className = 'card';
                 
                 const imagem = imagens[index % imagens.length];
+                
                 const preco = new Intl.NumberFormat('pt-BR', { 
                     style: 'currency', 
                     currency: 'BRL' 
                 }).format(carro.preco);
-
+                
                 card.innerHTML = `
                     <img src="${imagem}" alt="${carro.modelo}">
                     <div class="info">

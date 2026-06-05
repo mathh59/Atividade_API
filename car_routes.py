@@ -3,13 +3,26 @@ from typing import List
 from dependencias import pegar_sessao, verificar_token
 from model import Pedido, Usuario, Carro, CarroPedido
 from sqlalchemy.orm import Session
-from schemas import  CarroPedidoSchema
+from schemas import CarroSchema, CarroPedidoSchema
 
-car_routes = APIRouter(prefix="/carros", tags=["carros"], dependencies=[Depends(verificar_token)])
+car_router = APIRouter(prefix="/carros", tags=["carros"])
 
 
-@car_routes.post("/carro")
-async def criar_carro(carro_schema: CarroPedidoSchema,session: Session = Depends(pegar_sessao),usuario: Usuario = Depends(verificar_token)):
+def carro_to_dict(carro: Carro):
+    return {
+        "id": carro.id,
+        "marca": carro.marca,
+        "modelo": carro.modelo,
+        "ano": carro.ano,
+        "cor": carro.cor,
+        "preco": carro.preco,
+        "imagem": carro.imagem,
+        "vendido": carro.vendido,
+    }
+
+
+@car_router.post("/carro")
+async def criar_carro(carro_schema: CarroSchema, session: Session = Depends(pegar_sessao), usuario: Usuario = Depends(verificar_token)):
 
     if not usuario.admin:
         raise HTTPException(
@@ -22,7 +35,8 @@ async def criar_carro(carro_schema: CarroPedidoSchema,session: Session = Depends
         modelo=carro_schema.modelo,
         ano=carro_schema.ano,
         cor=carro_schema.cor,
-        preco=carro_schema.preco
+        preco=carro_schema.preco,
+        imagem=carro_schema.imagem
     )
 
     session.add(novo_carro)
@@ -31,11 +45,16 @@ async def criar_carro(carro_schema: CarroPedidoSchema,session: Session = Depends
 
     return {
         "mensagem": "Carro cadastrado com sucesso.",
-        "carro": novo_carro
+        "carro": carro_to_dict(novo_carro)
     }
 
 
-@car_routes.post("/pedido/adicionar_carro_pedido/{pedido_id}")
+@car_router.get("/listar", response_model=list[CarroSchema])
+def listar_carros(session: Session = Depends(pegar_sessao)):
+    return session.query(Carro).all()
+
+
+@car_router.post("/pedido/adicionar_carro_pedido/{pedido_id}")
 async def adicionar_carro_pedido(pedido_id: int, carro_pedido_schema: CarroPedidoSchema, session: Session = Depends(pegar_sessao), usuario: Usuario = Depends(verificar_token)):
     pedido = session.query(Pedido).filter(Pedido.id == pedido_id).first()
     if not pedido:
@@ -52,6 +71,17 @@ async def adicionar_carro_pedido(pedido_id: int, carro_pedido_schema: CarroPedid
     pedido.calcular_preco(carro.preco)
     session.commit()
     return {
-        "mensagem": f"Carro adicionado ao pedido: {pedido_id} com sucesso",
-        "carro_pedido": carro_pedido
-    }
+    "mensagem": f"Carro adicionado ao pedido: {pedido_id} com sucesso",
+    "carro_pedido": {"id": carro_pedido.id,"pedido_id": carro_pedido.pedido_id,"carro_id": carro_pedido.carro_id,"marca": carro_pedido.marca,"modelo": carro_pedido.modelo,"ano": carro_pedido.ano,"cor": carro_pedido.cor,"preco": carro_pedido.preco,}}
+
+@car_router.delete("/deletar_carro/{carro_id}")
+async def deletar_carro(carro_id: int, session: Session = Depends(pegar_sessao), usuario: Usuario = Depends(verificar_token)):
+    carro = session.query(Carro).filter(Carro.id == carro_id).first()
+    if not carro:
+        raise HTTPException(status_code=400, detail="Carro não encontrado")
+    if not usuario.admin:
+        raise HTTPException(status_code=403, detail="Apenas administradores podem deletar carros.")
+
+    session.delete(carro)
+    session.commit()
+    return {"mensagem": f"Carro {carro_id} deletado com sucesso"}

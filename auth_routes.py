@@ -31,10 +31,7 @@ def autenticar_usuario(email, senha, session):
 
 
 @auth_router.post("/criar_usuario")
-async def criar_usuario(usuario_schema: UsuarioSchema, session: Session = Depends(pegar_sessao), usuario: Usuario = Depends(verificar_token)):
-    
-    if not usuario.admin:
-        raise HTTPException(status_code=403, detail="Apenas administradores podem criar usuários")
+async def criar_usuario(usuario_schema: UsuarioSchema, session: Session = Depends(pegar_sessao)):
     
     usuario = session.query(Usuario).filter(Usuario.email == usuario_schema.email).first()
     if usuario:

@@ -29,14 +29,16 @@ class Carro(Base):
     ano = Column("ano", Integer)
     cor = Column("cor", String(20))
     preco = Column("preco", Float)
+    imagem = Column("imagem", String(255))
     vendido = Column("vendido", Boolean, default=False)
 
-    def __init__(self, marca, modelo, ano, cor, preco):
+    def __init__(self, marca, modelo, ano, cor, preco, imagem=None):
         self.marca = marca
         self.modelo = modelo
         self.ano = ano
         self.cor = cor
         self.preco = preco
+        self.imagem = imagem
 
 class Pedido(Base):
     __tablename__ = "pedidos"
@@ -77,3 +79,4 @@ class CarroPedido(Base):
         self.ano = ano
         self.cor = cor
         self.preco = preco
+

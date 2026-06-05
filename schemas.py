@@ -11,19 +11,24 @@ class UsuarioSchema(BaseModel):
 
     class Config:
         from_attributes = True
-
-
-class PedidoSchema(BaseModel):
-    usuario_id: int
-    carro_id: int
-
-    class Config:
-        from_attributes = True        
+      
 
 
 class LoginSchema(BaseModel):
     email: str
     senha: str
+
+    class Config:
+        from_attributes = True
+
+
+class CarroSchema(BaseModel):
+    marca: str
+    modelo: str
+    ano: int
+    cor: str
+    preco: float
+    imagem: str
 
     class Config:
         from_attributes = True
